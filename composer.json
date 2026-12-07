@@ -30,11 +30,6 @@
     "lib-curl": ">=7.20.0"
   },
 
-  "require-dev": {
-    "symfony/yaml": "~2.0",
-    "phpunit/phpunit": "~4.0"
-  },
-
   "autoload": {
     "files": ["lib/ShortPixel.php", "lib/ShortPixel/Exception.php"],
     "psr-4": {"ShortPixel\\": "lib/ShortPixel/"}

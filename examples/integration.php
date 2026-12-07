@@ -4,15 +4,12 @@ if (!getenv("SHORTPIXEL_KEY")) {
     exit("Set the SHORTPIXEL_KEY environment variable.\n");
 }
 
-require_once("../vendor/autoload.php");
+require_once(__DIR__ . "/../vendor/autoload.php");
 
-class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
+class ClientIntegrationTest extends \PHPUnit\Framework\TestCase {
     static private $tempDir;
 
-    static public function setUpBeforeClass() {
-    }
-
-    protected function setUp() {
+    protected function setUp(): void {
         //options to defaults
         \ShortPixel\ShortPixel::setOptions(array(
             "lossy" => 1, // 1 - lossy, 2 - glossy, 0 - lossless
@@ -65,13 +62,13 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($data->LossySize, $size);
 
             // removes EXIF
-            $this->assertNotContains("Copyright ShortPixel", $contents);
+            $this->assertStringNotContainsString("Copyright ShortPixel", $contents);
         } elseif(count($result->same)) {
-            $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
             echo("LossyFromURL - did not finish");
         } else {
-            $this->throwException(new Exception("Failed"));
+            throw new \Exception("Failed");
         }
 
         \ShortPixel\delTree(self::$tempDir);
@@ -90,13 +87,13 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($data->LoselessSize, $size);
 
             // removes EXIF
-            $this->assertNotContains("Copyright ShortPixel", $contents);
+            $this->assertStringNotContainsString("Copyright ShortPixel", $contents);
         } elseif(count($result->same)) {
-            $this->throwException(new Exception("Losslessly optimized image is same size and shouldn't"));
+            throw new \Exception("Losslessly optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
             echo("LosslessFromURL - did not finish");
         } else {
-            $this->throwException(new Exception("Failed"));
+            throw new \Exception("Failed");
         }
 
         \ShortPixel\delTree(self::$tempDir);
@@ -116,11 +113,11 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($data->LossySize, $size);
             // removes EXIF
         } elseif(count($result->same)) {
-            $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
             echo("LossyFromURL - did not finish");
         } else {
-            $this->throwException(new Exception("Failed"));
+            throw new \Exception("Failed");
         }
 
         \ShortPixel\delTree(self::$tempDir);
@@ -144,13 +141,13 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($origSize, $bkSize);
 
             // removes EXIF
-            $this->assertNotContains("Copyright ShortPixel", $contents);
+            $this->assertStringNotContainsString("Copyright ShortPixel", $contents);
         } elseif(count($result->same)) {
-            $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
             echo("LossyFromURL - did not finish");
         } else {
-            $this->throwException(new Exception("Failed"));
+            throw new \Exception("Failed");
         }
 
         \ShortPixel\delTree(self::$tempDir);
@@ -170,11 +167,11 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($data->LossySize, $size);
 
             // removes EXIF
-            $this->assertNotContains("Copyright ShortPixel", $contents);
+            $this->assertStringNotContainsString("Copyright ShortPixel", $contents);
         } elseif(count($result->failed)) {
-            $this->throwException(new Exception("Failed"));
+            throw new \Exception("Failed");
         } elseif(count($result->same)) {
-            $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
             echo("LossyFromURL - did not finish");
         }
@@ -186,7 +183,7 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
         $folderPath = __DIR__ . "/data/images1";
         try {
             \ShortPixel\fromFolder($folderPath);
-            $this->throwException(new Exception("Persist is not set up but fromFolder did not throw the Persist exception."));
+            throw new \Exception("Persist is not set up but fromFolder did not throw the Persist exception.");
         } catch (\ShortPixel\PersistException $ex) {
             echo("PersistException thrown.");
         }
@@ -227,7 +224,7 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $splock->lock();
             $this->assertEquals("Was successful and shouldn't", "Lock twice");
         } catch( \Exception $ex) {
-            if($ex->getCode = -19) {
+            if($ex->getCode() === -19) {
                 $this->assertTrue(true);
             } else {
                 $this->assertTrue(false);
@@ -306,13 +303,13 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($data->LossySize, $size);
 
             // removes EXIF
-            $this->assertNotContains("Copyright ShortPixel", $contents);
+            $this->assertStringNotContainsString("Copyright ShortPixel", $contents);
         } elseif(count($result->same)) {
-            $this->throwException("Optimized image is same size and shouldn't");
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
             echo("LossyFromURL - did not finish");
         } else {
-            $this->throwException("Failed");
+            throw new \Exception("Failed");
         }
         \ShortPixel\delTree(self::$tempDir);
     }
@@ -331,11 +328,11 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($data->LossySize, $size);
 
         } elseif(count($result->same)) {
-            $this->throwException("Optimized image is same size and shouldn't");
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
             echo("LossyFromURL - did not finish");
         } else {
-            $this->throwException("Failed");
+            throw new \Exception("Failed");
         }
         \ShortPixel\delTree(self::$tempDir);
     }
@@ -374,13 +371,13 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals(100, min($imageSize[0], $imageSize[1]));
             //EXIF is removed
             $exif = exif_read_data($savedFile);
-            $this->assertNotContains("EXIF", $exif['SectionsFound']);
+            $this->assertStringNotContainsString("EXIF", $exif['SectionsFound']);
         } elseif(count($result->same)) {
-            $this->throwException("Optimized image is same size and shouldn't");
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
-            $this->throwException("testShouldResizeJpg - did not finish");
+            throw new \Exception("testShouldResizeJpg - did not finish");
         } else {
-            $this->throwException("Failed");
+            throw new \Exception("Failed");
         }
         \ShortPixel\delTree(self::$tempDir);
     }
@@ -403,13 +400,13 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals(200, max($imageSize[0], $imageSize[1]));
             //EXIF is removed
             $exif = exif_read_data($savedFile);
-            $this->assertNotContains("EXIF", $exif['SectionsFound']);
+            $this->assertStringNotContainsString("EXIF", $exif['SectionsFound']);
         } elseif(count($result->same)) {
-            $this->throwException("Optimized image is same size and shouldn't");
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
-            $this->throwException("testShouldResizeJpg - did not finish");
+            throw new \Exception("testShouldResizeJpg - did not finish");
         } else {
-            $this->throwException("Failed");
+            throw new \Exception("Failed");
         }
         \ShortPixel\delTree(self::$tempDir);
     }
@@ -428,13 +425,13 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $this->assertEquals($data->LossySize, filesize($savedFile));
             //EXIF is removed
             $exif = exif_read_data($savedFile);
-            $this->assertContains("EXIF", $exif['SectionsFound']);
+            $this->assertStringContainsString("EXIF", $exif['SectionsFound']);
         } elseif(count($result->same)) {
-            $this->throwException("Optimized image is same size and shouldn't");
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
-            $this->throwException("testShouldPreserveExifJpg - did not finish");
+            throw new \Exception("testShouldPreserveExifJpg - did not finish");
         } else {
-            $this->throwException("Failed");
+            throw new \Exception("Failed");
         }
         \ShortPixel\delTree(self::$tempDir);
     }
@@ -455,11 +452,11 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             }
             $this->assertEquals($data->WebPLossySize, filesize($savedFile));
         } elseif(count($result->same)) {
-            $this->throwException("Optimized image is same size and shouldn't");
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
-            $this->throwException("testShoulGenerateWebPFromJpg - did not finish");
+            throw new \Exception("testShoulGenerateWebPFromJpg - did not finish");
         } else {
-            $this->throwException("Failed");
+            throw new \Exception("Failed");
         }
         \ShortPixel\delTree(self::$tempDir);
     }
@@ -476,11 +473,11 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             // size is correct
             $this->assertEquals($data->WebPLossySize, filesize($savedFile));
         } elseif(count($result->same)) {
-            $this->throwException("Optimized image is same size and shouldn't");
+            throw new \Exception("Optimized image is same size and shouldn't");
         } elseif(count($result->pending)) {
-            $this->throwException("testShoulGenerateWebPFromJpgUrl - did not finish");
+            throw new \Exception("testShoulGenerateWebPFromJpgUrl - did not finish");
         } else {
-            $this->throwException("Failed");
+            throw new \Exception("Failed");
         }
         \ShortPixel\delTree(self::$tempDir);
     }
@@ -497,7 +494,7 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $data = $result->succeeded[0];
             $savedFileSize = getimagesize($data->SavedFile);
         } else {
-            $this->throwException(new \Exception("testShoulRefreshFromURL failed to optimize the image 1."));
+            throw new \Exception("testShoulRefreshFromURL failed to optimize the image 1.");
         }
 
         //then ask to refresh - should optimize the watermarked image
@@ -509,7 +506,7 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             $data2 = $result2->succeeded[0];
             $savedFileSize2 = getimagesize($data2->SavedFile);
         } else {
-            $this->throwException(new \Exception("testShoulRefreshFromURL failed to optimize the image 2."));
+            throw new \Exception("testShoulRefreshFromURL failed to optimize the image 2.");
         }
 
         // the clean image is 1025px wide
@@ -576,10 +573,10 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 }
             }
             if(count($result->failed)) {
-                $this->throwException(new Exception("Failed"));
+                throw new \Exception("Failed");
             }
             if(count($result->same)) {
-                $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                throw new \Exception("Optimized image is same size and shouldn't");
             }
             if(count($result->pending)) {
                 echo("LossyFromURL - did not finish");
@@ -632,9 +629,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -663,9 +660,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -699,9 +696,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -766,9 +763,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -783,9 +780,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -800,9 +797,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -832,9 +829,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -868,7 +865,7 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                     $imageCount += count($result->succeeded);
                 }
                 if(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 }
                 if(count($result->same)) {
                     $imageSame += count($result->same);
@@ -905,7 +902,7 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                     $imageCount += count($result->succeeded);
                 }
                 if (count($result->failed) > 0) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 }
                 if (count($result->same)) {
                     $imageSame += count($result->same);
@@ -943,9 +940,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                 if(count($result->succeeded) > 0) {
                     $imageCount += count($result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -980,9 +977,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                     $imageCount += count($result->succeeded);
                     $allResults = array_merge($allResults, $result->succeeded);
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -1015,9 +1012,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
                     $allResults = array_merge($allResults, $result->succeeded);
                     //TODO aici sa verificam backups la succeeded
                 } elseif(count($result->failed)) {
-                    $this->throwException(new Exception("Failed"));
+                    throw new \Exception("Failed");
                 } elseif(count($result->same)) {
-                    $this->throwException(new Exception("Optimized image is same size and shouldn't"));
+                    throw new \Exception("Optimized image is same size and shouldn't");
                 } elseif(count($result->pending)) {
                     echo("LossyFromURL - did not finish");
                 }
@@ -1174,9 +1171,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             if(count($result->succeeded) > 0) {
 
             } elseif(count($result->failed)) {
-                $this->throwException("Failed");
+                throw new \Exception("Failed");
             } elseif(count($result->same)) {
-                $this->throwException("Optimized image is same size and shouldn't");
+                throw new \Exception("Optimized image is same size and shouldn't");
             } elseif(count($result->pending)) {
                 echo("LossyFromURL - did not finish");
             }
@@ -1194,9 +1191,9 @@ class ClientIntegrationTest extends PHPUnit_Framework_TestCase {
             if(count($result->succeeded) > 0) {
 
             } elseif(count($result->failed)) {
-                $this->throwException("Failed");
+                throw new \Exception("Failed");
             } elseif(count($result->same)) {
-                $this->throwException("Optimized image is same size and shouldn't");
+                throw new \Exception("Optimized image is same size and shouldn't");
             } elseif(count($result->pending)) {
                 echo("LossyFromURL - did not finish");
             }
